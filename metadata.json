@@ -1,0 +1,6 @@
+{
+  "name": "HERITAGE360",
+  "description": "Explore History. Experience Heritage. A curated digital monograph celebrating India's monumental architecture, historical timelines, and living stone traditions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0A1422;
+  --color-navy-900: #0E1A2B;
+  --color-navy-800: #16263E;
+  --color-navy-700: #223552;
+  --color-gold-600: #9E7834;
+  --color-gold-500: #B88E44;
+  --color-gold-400: #C9A45C;
+  --color-gold-300: #DFC389;
+  --color-ivory-50: #FDFBF7;
+  --color-ivory-100: #F8F4EC;
+  --color-ivory-200: #EFE9DD;
+  --color-ivory-300: #DFD6C5;
+  --color-terracotta-700: #823925;
+  --color-terracotta-600: #9F4A32;
+  --color-terracotta-500: #B55B41;
+  --color-ink-900: #1D222B;
+  --color-ink-700: #3E4552;
+  --color-ink-500: #5E6572;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-100);
+    color: var(--color-ink-900);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle museum archival scroll reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slow cinematic hero drift */
+@keyframes heroSlowScale {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-drift {
+  animation: heroSlowScale 24s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Subtle modal entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-panel {
+  animation: modalRise 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Archival jali diamond border motif */
+.jali-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 142, 68, 0.55) 20%,
+    rgba(184, 142, 68, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-drift,
+  .modal-backdrop,
+  .modal-panel {
+    animation: none;
+  }
+}
+
+/* Shared clean itinerary document styles (used in both Print Preview modal and @media print) */
+.heritage-print-sheet {
+  display: none;
+}
+
+.print-sheet-style {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #0e1a2b;
+  font-family: var(--font-sans);
+}
+
+.print-sheet-style .print-masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid #0e1a2b;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-sheet-style .print-brand {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9f4a32;
+}
+
+.print-sheet-style .print-title {
+  margin: 6px 0 0 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-meta {
+  text-align: right;
+  font-size: 10.5px;
+  color: #5e6572;
+  flex-shrink: 0;
+}
+
+.print-sheet-style .print-meta-title {
+  margin: 0;
+  font-weight: 600;
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-meta-date {
+  margin: 2px 0 0 0;
+}
+
+.print-sheet-style .print-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  border: 1px solid #d6cebe;
+  background: #f8f4ec;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-sheet-style .print-summary-label {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5e6572;
+}
+
+.print-sheet-style .print-summary-value {
+  margin: 3px 0 0 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-regions {
+  margin: 0 0 16px 0;
+  font-size: 11px;
+  color: #3e4552;
+}
+
+.print-sheet-style .print-regions strong {
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-day {
+  display: block;
+  margin-bottom: 16px;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.print-sheet-style .print-day:last-of-type {
+  margin-bottom: 0;
+}
+
+.print-sheet-style .print-day-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #b88e44;
+  background: #f8f4ec;
+  padding: 7px 12px;
+  margin-bottom: 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-sheet-style .print-day-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-day-count {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9f4a32;
+}
+
+.print-sheet-style .print-buffer-note {
+  margin: 6px 0 4px 0;
+  padding: 8px 12px;
+  border: 1px dashed #d6cebe;
+  font-size: 11.5px;
+  font-style: italic;
+  color: #5e6572;
+}
+
+.print-sheet-style .print-stop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.print-sheet-style .print-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #dfd6c5;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-sheet-style .print-stop-index {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b88e44;
+  background: #f8f4ec;
+  color: #0e1a2b;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.print-sheet-style .print-stop-photo-wrap {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 84px;
+  overflow: hidden;
+  border: 1px solid #d6cebe;
+  background: #f2eee6;
+}
+
+.print-sheet-style .print-stop-photo {
+  display: block;
+  width: 112px;
+  height: 84px;
+  object-fit: cover;
+}
+
+.print-sheet-style .print-stop-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.print-sheet-style .print-stop-eyebrow {
+  margin: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9f4a32;
+}
+
+.print-sheet-style .print-stop-name {
+  margin: 2px 0 3px 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #0e1a2b;
+}
+
+.print-sheet-style .print-stop-location {
+  margin: 0;
+  font-size: 11.5px;
+  color: #1d222b;
+}
+
+.print-sheet-style .print-stop-details {
+  margin: 2px 0 0 0;
+  font-size: 10.5px;
+  color: #3e4552;
+}
+
+.print-sheet-style .print-stop-hours {
+  margin: 2px 0 0 0;
+  font-size: 10.5px;
+  color: #5e6572;
+}
+
+.print-sheet-style .print-stop-tip {
+  margin: 3px 0 0 0;
+  font-size: 10px;
+  font-style: italic;
+  color: #3e4552;
+}
+
+.print-sheet-style .print-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #d6cebe;
+  font-size: 10px;
+  color: #5e6572;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media (max-width: 640px) {
+  .print-sheet-style .print-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .print-sheet-style .print-meta {
+    text-align: left;
+  }
+
+  .print-sheet-style .print-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .print-sheet-style .print-stop {
+    flex-wrap: wrap;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  #root > div,
+  main {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0e1a2b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide app navigation, footer, modals, lightboxes, unrelated sections, and planner controls */
+  #root > div > header,
+  #root > div > footer,
+  header:not(.print-masthead),
+  footer:not(.print-footer),
+  nav,
+  [role="dialog"],
+  main > section:not(#planner),
+  #planner .heritage-planner-screen {
+    display: none !important;
+  }
+
+  #planner {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0e1a2b !important;
+  }
+
+  /* Show only the dedicated printable itinerary document */
+  #heritage360-print-sheet {
+    display: block !important;
+  }
+
+  /* Reset mobile preview responsiveness back to crisp 4-column A4 print layout */
+  #heritage360-print-sheet .print-masthead {
+    flex-direction: row !important;
+    align-items: flex-end !important;
+  }
+
+  #heritage360-print-sheet .print-meta {
+    text-align: right !important;
+  }
+
+  #heritage360-print-sheet .print-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    background: #f8f4ec !important;
+  }
+
+  #heritage360-print-sheet .print-day-header,
+  #heritage360-print-sheet .print-stop-index {
+    background: #f8f4ec !important;
+  }
+
+  #heritage360-print-sheet .print-stop {
+    flex-wrap: nowrap !important;
+    background: #ffffff !important;
+  }
+
+  a::after {
+    content: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
